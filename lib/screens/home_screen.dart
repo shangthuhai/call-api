@@ -486,24 +486,51 @@ class _ErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.wifi_off, size: 60, color: Colors.redAccent),
-            const SizedBox(height: 16),
-            Text(
-              'Khong the tai du lieu.\n$error',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.red),
-            ),
-            const SizedBox(height: 14),
-            ElevatedButton.icon(
-              onPressed: onRetry,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Tai lai'),
-            ),
-          ],
+        padding: const EdgeInsets.all(20),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: const Color(0xFFFFD6D6)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.wifi_off_rounded, size: 64, color: Colors.redAccent),
+              const SizedBox(height: 12),
+              const Text(
+                'Mat ket noi hoac loi may chu',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.redAccent),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Vui long kiem tra internet, sau do bam "Thu lai" de goi lai du lieu.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Color(0xFF475467)),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                error,
+                textAlign: TextAlign.center,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Color(0xFF98A2B3), fontSize: 12),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  onPressed: () async {
+                    await onRetry();
+                  },
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Thử lại'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
